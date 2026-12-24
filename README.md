@@ -1,0 +1,1 @@
+Dies ist mein Versuch an einen Monkeytype Clone, gebaut in simplem HTML um schwieriger zu sein. Manche Dinge brauchen noch Verbesserung, besonders die Adaptivität zu verschiedenen Screengrößen und gewisse Bugs.
