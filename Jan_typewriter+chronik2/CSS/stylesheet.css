@@ -1,0 +1,724 @@
+
+:root {
+    --backgroundColor: rgb(24, 24, 24);
+    --textPrimaryColor: white;
+    --textSecondaryColor: rgb(33, 33, 33);
+}
+img {
+    width: 10vw;
+    height: 10vw;
+}
+body {
+    background-color: var(--backgroundColor);
+    overflow: hidden;
+}
+.text 
+{
+    font-family: "Indie Flower", cursive;
+    color: var(--textPrimaryColor);
+    font-weight: 2000;
+}
+.header {
+    font-size: 7vw;
+}
+
+.icon {
+    display:block;
+    padding: 1vw;
+
+}
+
+.align-icon {
+    display: flex;
+    align-items: flex end;
+    margin-left: 25vw;
+}
+
+.container {
+    display: absolute;
+    margin-top: 5vw;
+    margin-left: 25vw;
+    width: 42vw;
+    height: 17.2vw;
+    border-radius: 1vw;
+    padding: 3vw;
+    padding-top: 0.6vw;
+    flex-flow: column wrap;
+    overflow: hidden;
+    position: relative;
+    background-color: rgb(44, 44, 44);
+}
+.words{
+    filter: blur(0px);
+    color: rgb(68, 68, 68);
+    font-size: 2.5vw;
+    line-height: 4vw;
+}
+
+#words {
+    filter: blur(4px);
+    transition-duration: 0.2s;
+}
+.container:focus #words {
+    transition-duration: 0.2s;
+    filter: blur(0)
+}
+.container:focus #focus-error{
+    display:none;
+}
+.word  {
+    display: inline-block;
+    margin: 0px 7px;
+    text-align: left;
+}
+
+
+
+
+#focus-error {
+    position: absolute;
+    inset: 0;
+    padding-top: 9vw;
+    text-align: center;
+    font-size: 2vw;
+    font-family: "Roboto Condensed", monospace;
+    font-weight: bold;
+    transition-duration: 0.2s;
+}
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+    25% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.container:focus #cursor {
+    width: 3px;
+    height: 2.5vw;
+    background-color: rgb(153, 153, 153);
+    position: fixed;
+    top: 18.5vw;
+    left: 28.7vw;
+    border-radius: 4vw;
+    animation: blink infinite;
+    animation-duration: 1.3s;
+    animation-delay: 0s;
+
+}
+
+
+.incorrect {
+    color: rgb(211, 41, 41);
+}
+.correct {
+    color: white;
+}
+
+#timer {
+    font-size: 5vw;
+    bottom: 2vw;
+    text-align: center;
+}
+
+.over {
+    display: none;
+}
+
+#result {
+    padding: 2vw;
+    padding-top: 1vw;
+    font-size: 2vw;
+    float:left; 
+    display:inline; 
+    width: 90%;
+    line-height: 2.5vw;
+}
+
+.button {
+    font-family: "Indie Flower", cursive;
+    background-color: rgb(153, 153, 153);
+    border-radius: 1vw;
+    border: 4px solid rgb(153, 153, 153);
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    align-items: center;
+    display: none;
+    font-size: 1vw;
+    margin-top: 2vw;
+    margin-left: 46vw;
+  }
+.button2 {
+    font-family: "Indie Flower", cursive;
+    background-color: rgb(85, 85, 85);
+    border-radius: 1vw;
+    border: 4px solid rgb(85, 85, 85);
+    color: white;
+    padding: 20px 40px;
+    text-align: center;
+    text-decoration: none;
+    align-items: center;
+    display: block;
+    font-size: 1vw;
+    margin-top: 2vw;
+    margin-left: 19vw;
+    transition: 0.2s;
+  }
+.button:hover {
+    border: 4px solid rgb(40, 40, 40);
+}
+.button2:hover {
+    border: 4px solid rgb(137, 137, 137);
+}
+
+.button2:active {
+    background-color: rgb(63, 63, 63);
+}
+
+.slidercontainer {
+    width: 100%;
+}
+
+.slider {
+    display:flex;
+    position: relative;
+    margin-top: 7.4vw;
+    margin-left:9.2vw;
+    transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    width: 9.5vw;
+    height: 0.5vw;
+    background: white; 
+    outline: black; 
+    opacity: 0.85; 
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    border-radius: 10px;
+    opacity: 0.7; /* Set transparency (for mouse-over effects on hover) */
+    -webkit-transition: .2s; /* 0.2 seconds transition on hover */
+    transition: opacity .2s;
+    direction: rtl;
+}
+
+.slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    background: var(--backgroundColor);
+    border-radius: 20px; 
+    cursor: pointer;
+    border: none;
+  }
+
+  .slider::-moz-range-thumb { 
+    width: 22px; 
+    height: 22px; 
+    background: var(--backgroundColor); 
+    border-radius: 20px; 
+    cursor: pointer;
+    border: none;
+  }
+
+.slider:hover {
+    opacity: 1;
+}
+
+.musicContainer {
+    padding: 1vw;
+    position: absolute;
+    display: none;
+    width: 14vw;
+    height: 16vw;
+    background-color: rgb(44, 44, 44);
+    border-radius: 1vw 0vw 0vw 1vw;
+    right: -16vw;
+    top: 1vw;
+    overflow: hidden;
+    z-index: 10;
+}
+
+@keyframes slide {
+    0% {
+        right: -16vw;
+    }
+    100% {
+        right: 0vw;
+    }
+}
+@keyframes slideBack {
+    0% {
+        right: 0vw;
+    }
+    100% {
+        right: -16vw;
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut2 {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.2;
+    }
+}
+@keyframes fadeIn2 {
+    0% {
+        opacity: 0.2;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut3 {
+    0% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 0.1;
+    }
+}
+@keyframes fadeIn3 {
+    0% {
+        opacity: 0.1;
+    }
+    100% {
+        opacity: 0.4;
+    }
+}
+
+
+#musicIcon {
+    position: absolute;
+    height: 3.5vw;
+    width: 3.5vw;
+    right: 1vw;
+    top: 1vw;
+    transition: 0.2s;
+    transform-origin: center;
+}
+#musicIcon:hover {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+#backArrow {
+    height: 3vw;
+    width: 3vw;
+    transition: 0.2s;
+}
+
+#backArrow:hover {
+    transform-origin: center;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.ImgContainer {
+    margin-top: -5.3vw;
+    max-width: 192px;
+    max-height: 192px;
+    min-width: 192px;
+    min-height: 192px;
+}
+
+.musicImg {
+    border-radius: 7.5px;
+    z-index: -1;
+}
+
+.Segmentation {
+    position: absolute;
+    background-color: white;
+    width: 0.05vw;
+    height: 100vw;
+    top:0;
+    right: 5.2vw;
+    z-index: -1;
+}
+
+.blurContainer {
+    position:absolute;
+    right: 5.2vw;
+    bottom: 0;
+    width: 6vw;
+    height: 100vw;
+    overflow: hidden;
+    transform: rotate(180deg);
+    z-index: -1;
+}
+
+.blur {
+    position: absolute;
+    width: 0.05vw;
+    height: 100vw;
+    box-shadow: 0px 0px 50px 5px white;
+    opacity: 0.4;
+    bottom:0;
+    left:0;
+}
+
+.Back {
+    transform-origin: center;
+    position: absolute;
+    width: 1.5vw;
+    height: 1.5vw;
+    top: 8vw;
+    right:2.4vw;
+    transform: rotate(90deg);
+    transition: 0.2s;
+}
+
+.Skip {
+    position: absolute;
+    width: 1.5vw;
+    height: 1.5vw;
+    top: 14vw;
+    right:2.4vw;
+    transform: rotate(90deg);
+    transform-origin: center;
+    transition: 0.2s;
+}
+
+.Control {
+    transform-origin: center;
+    position: absolute;
+    width: 1.5vw;
+    height: 1.5vw;
+    top: 11vw;
+    right:2.4vw;
+    transition: 0.2s;
+}
+
+
+#musicTitle {
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 800;
+    font-style: normal;
+    color: white;
+    font-size: 2vw;
+    position: absolute;
+    right: 0.5vw;
+}
+
+.iconContainer {
+    position: absolute;
+    width: 5.2vw;
+    height:50vw;
+    right:0;
+    top:0vw;
+}
+
+.Flag {
+    width: 3vw;
+    height: 2.5vw;
+    margin-left: 1.2vw;
+}
+
+#Germany {
+    margin-top: 42vw;
+    margin-bottom: 1vw;
+}
+
+#settingsIcon
+{
+    position: absolute;
+    display: absolute;
+    bottom: 0.8vw;
+    right: 0.9vw;
+    height: 3vw;
+    width: 3vw;
+    transition-duration: 0.7s;
+    transform-origin: center;
+}
+
+#settingsIcon:hover {
+    transform: rotate(245deg) scale(1.15);
+}
+
+#settingsIcon:active {
+    transition: 0.2s;
+    transform: scale(0.95);
+}
+
+.settingsContainer {
+    display: none;
+    position: absolute;
+    opacity: 0;
+    z-index: 10;
+    background-color: rgb(44, 44, 44);
+    width: 65vw;
+    height: 35vw;
+    top: 7vw;
+    left: 18vw;
+    border-radius: 40px;
+}
+
+#Setting1 {
+    margin: 2vw;
+    margin-left: 3vw;
+    font-size: 2.5vw;
+}
+
+#setting1Input {
+    max-width: 3.4vw;
+    padding: 0.2vw;
+    padding-right: 0;
+    padding-left: 0.5vw;
+    border-radius: 10px;
+    border: none;
+    font-size: 2vw;
+    background-color: rgb(61, 61, 61);
+    color: white;
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    }
+}
+
+#Setting2 {
+    margin: 2vw;
+    margin-left: 3vw;
+    font-size: 2.5vw;
+}
+
+#setting2Input {
+    max-width: 3.4vw;
+    padding: 0.2vw;
+    padding-right: 0;
+    padding-left: 0.5vw;
+    border-radius: 10px;
+    border: none;
+    font-size: 2vw;
+    background-color: rgb(61, 61, 61);
+    color: white;
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    margin-top: 2vw;
+    }
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.square {
+    border-radius: 100px;
+    background-color: white;
+    opacity: 0;
+    height: 1.7vw;
+    width: 1.7vw;
+    position: absolute;
+    top: inherit;
+    bottom: inherit;
+    right: inherit;
+    left: inherit;
+}
+
+#square1 {
+    width: 2.25vw;
+    height: 2.25vw;
+    top: 7.7vw;
+    right:2.1vw;
+}
+
+#square2 {
+    width: 2.25vw;
+    height: 2.25vw;
+    top: 10.6vw;
+    right:2.1vw;
+}
+
+#square3 {
+    width: 2.25vw;
+    height: 2.25vw;
+    top: 13.6vw;
+    right:2.1vw;
+}
+
+.Skip:hover .square{
+    opacity: 0.2;
+    cursor: pointer;
+}
+
+.Control:hover .square{
+    opacity: 0.2;
+    cursor: pointer;
+}
+
+.Back:hover .square{
+    opacity: 0.2;
+    cursor: pointer;
+}
+
+.square:hover {
+    opacity: 0.2;
+    cursor: pointer;
+}
+
+.applyButton {
+    color: white;
+    background-color: rgb(61, 61, 61);
+    border-radius: 100px;
+    text-decoration: none;
+    border: rgb(61, 61, 61) 3px solid;
+    font-size: 2vw;
+    padding: 2vw;
+    padding-top: 0.5vw;
+    padding-bottom: 0.5vw;
+    width: 10vw;
+    text-align: center;
+    align-items: center;
+    transition-duration: 0.2s;
+    display: absolute;
+    position: absolute;
+    bottom: 2vw;
+    right: 2vw;
+}
+
+.applyButton:hover  {
+    border: white 3px solid;
+}
+
+.applyButton:active  {
+    background-color: rgb(23, 23, 23);
+}
+
+#capsWarn {
+    text-align: center;
+    font-size: 2vw;
+    font-weight: 1000;
+    color: rgb(179, 79, 79);
+    margin-top: 0;
+    margin-bottom: 0;    
+    padding: 0;
+    display: none;
+}
+
+#incorrectWarn {
+    background-color: rgb(37, 37, 37);
+    z-index: 9999;  
+    position: absolute;
+    right: 0;
+    height: 20vw;
+    width: 115%;
+    display: block;
+    align-self: center;
+    display: none;
+    opacity: 0;
+}
+
+.backdrop {
+    opacity: 0;
+    display: none;
+    position: fixed;
+    z-index: 9998;
+    top: 0; bottom: 0; left: 0; right: 0;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes fadeincorrectWarn {
+    0% {
+        opacity: 0%;
+    }
+    50% {
+        opacity: 50%;
+    }
+    100% {
+        opacity: 100%;
+    }
+}
+
+@keyframes fadeoutincorrectWarn {
+    0% {
+        opacity: 100%;
+    }
+    50% {
+        opacity: 50%;
+    }
+    100% {
+        opacity: 0%;
+    }
+}
+
+.warnContainer {
+    padding: 5vw;
+    z-index: 9999;  
+    display: absolute;
+    margin-left: 35vw;
+    height: inherit;
+    width: 50%;
+}
+
+#icLwarnText {
+    font-size: 3vw;
+    margin-top: 0;
+}
+
+#Restart3 {
+    height: 3.8vw;
+    width: 3.8vw;
+    margin-top: 40.8vw;
+    margin-left: 1vw;
+    transform-origin: center;
+    transition: 0.5s;
+}
+
+#Restart3:hover {
+    transform: rotate(360deg) scale(1.05);
+}
+
+#Restart3:active {
+    transition: 0.1s;
+    transform: scale(0.95);
+}
+
+.messageCheckbox {
+    margin:0;
+    padding: 1vw;
+    border-radius: 5px;
+    background-color: rgb(61, 61, 61);
+    -webkit-appearance: auto;
+    -moz-appearance: auto;
+    appearance: checkbox;
+    height: 32px;
+    width: 32px;
+}
+
+
+
+
+
+

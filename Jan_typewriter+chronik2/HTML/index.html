@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Typewriter | Get Better at typing </title>
+        <link rel="icon" type="image/x-icon" href="../Images/Typewriter.ico">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=MuseoModerno:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Wellfleet&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../CSS/stylesheet.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Wellfleet&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+        <script src="../js/script.js" defer></script>
+    </head>
+    <body id="body">
+        <main>
+            <div class="align-icon">
+                <img class="icon" src="../Images/typewriter-logo.png">
+                <div class="header">
+                    <div class="text">
+                        Typewriter
+                    </div>
+                </div>
+            </div>
+            <div id="settingsContainer" class="settingsContainer">
+                <div class="text" id="Setting1">
+                    Amount of Time: 
+                    <input id="setting1Input" class="text" type="number" min="10" max="240" placeholder="30">
+                    <p>Allowed incorrect Letters:
+                    <input id="setting2Input" class="text" type="number" min="10" max="240" placeholder="15"></p> 
+                    <p>Developer Mode: <input type="checkbox" class="messageCheckbox"></p>
+                    <button class="applyButton" onclick="editSettings()">
+                        <div class="text">
+                            Apply
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <square id="incorrectWarn">
+                <div class="warnContainer">
+                    <div class="text" id="icLwarnText">
+                        Too many incorrect Letters! Try again:
+                        <div class="text">  
+                            <button class="button2" id="restart2" onclick="Restart2()">Restart</button>
+                        </div>
+                    </div>
+                </div>
+            </square>  
+            <div onfocus="closeMusicTab()" class="container" tabindex="0" id="container">
+                <div id="game">
+                    <div class="text">
+                        <div class="words" id="words">       </div>
+                    </div>
+                    <div id="cursor"></div>
+                    <div class="text">
+                        <div id="focus-error">Click Here and Begin Typing</div>
+                    </div>
+                </div>
+                <div id="result" class="text">
+                    <div id="WPM">WPM:</div>
+                    <div id="LPM">LPM:</div>
+                    <div id="TotalW">Total Words:</div>
+                    <div id="TotalL">Total Letters:</div>
+                    <div id="CL">Correct Letters:</div>
+                    <div id="ICL">Incorrect Letters:</div>
+                    <div id="ER">Error Ratio:</div>
+                </div>
+            </div>
+            <div class="iconContainer">
+                <img onclick="openMusicTab()" id="musicIcon" src="../Images/Music.png"></img>
+                <img onclick="editSettings()" id="settingsIcon" src="../Images/settings.png"></img>
+                <img onclick="Restart2()" id="Restart3" src="../Images/restart.png"></img>
+            </div>
+            <div class="musicContainer" id="musicContainer">
+                <img onclick="closeMusicTab()" id="backArrow" src="../Images/backArrow.png">
+                <div id="musicTitle">Once In Paris</div>
+                <input type="range" min="1" max="100" value="25" class="slider" id="Volume" oninput="Volume()">
+                <div class="ImgContainer">
+                    <img id="musicImg" class="musicImg" src="../sound/Music/OnceInParis.jpg">
+                </div>
+                <img class="Control" id="Control" onclick="controlSong()" src="../Images/audioControls/Start.png">
+                    <square onclick="controlSong()"id="s0quare2" class="square"></square>
+                </img>
+                <img class="Back" id="Back" onclick="prevSong()" src="../Images/audioControls/Back.png">
+                    <square onclick="prevSong()" id="square1" class="square"></square>
+                </img>
+                <img class="Skip" id="Skip" onclick="nextSong()" src="../Images/audioControls/Skip.png">
+                    <square onclick="nextSong()" id="square3" class="square"></square>
+                </img>
+                <audio onended="nextSong()" id="song" src="../sound/Music/OnceInParis.mp3"></audio>
+            </div>
+            <div id="Segmentation" class="Segmentation"></div>
+            <div class="blurContainer">
+                <div id="Blur" class="blur"></div>
+            </div>
+            <div class="text">
+                <div id="timer">30</div>
+            </div>
+            <div class="text">
+                <button class="button" id="restart">Restart</button>
+            </div>
+            <div id="capsWarn" class="text">
+                Capslock is turned on!
+            </div>
+            <div id="backdrop" class="backdrop"></div>
+        </main>
+    </body>
+</html>
